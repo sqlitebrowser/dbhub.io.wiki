@@ -141,8 +141,7 @@ reporting pass/failure, etc.
 
 # Using JetBrains IDEA as your IDE
 
-JetBrains IDEA allows for remote debugging of Go executables, as long as
-things have been setup ok.
+JetBrains IDEA allows for remote debugging of Go executables (when configured).
 
 So, there are two additional `yarn` commands useful here:
 
@@ -150,16 +149,24 @@ So, there are two additional `yarn` commands useful here:
 
 This does the same thing as `yarn docker:startlocal`, but it additionally
 opens up a few more ports in the local Docker container so IDEA can debug
-the running Go executables
+the running Go executables.
+
+So, use this instead of `yarn docker:startlocal` when you're using JetBrains
+IDEA.
 
 ### `yarn docker:debug`
 
 Restarts the DBHub.io daemons inside the local docker container, but does
 so in a way that makes them ready for debugging.
 
-You *need* configure your Jetbrains IDEA to connect to them, then press the
-"Debug" button in the IDEA, before the daemons will actually start running
-though.
+Use this instead of `yarn docker:restart` when you're using JetBrains IDEA
+and want to do a debugging session.
+
+**Note that when you're using this command, you *cannot* connect to the
+DBHub.io daemons in your docker contain using a web browser until you've
+first start a debugging session in your IDE.**
+
+eg configure Jetbrains IDEA to connect to them, then press the "Debug" button in IDEA
 
 Configuration in the Jetbrains IDEA GUI is super simple.  Here's the
 screenshot from mine:
