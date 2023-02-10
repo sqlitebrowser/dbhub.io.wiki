@@ -137,3 +137,38 @@ Opens the Cypress GUI.  Only works after you've installed Cypress using
 
 Run the test suite on the DBHub.io daemons in the local Docker container,
 reporting pass/failure, etc.
+
+
+# Using JetBrains IDEA as your IDE
+
+JetBrains IDEA allows for remote debugging of Go executables, as long as
+things have been setup ok.
+
+So, there are two additional `yarn` commands useful here:
+
+### `yarn docker:startdebug`
+
+This does the same thing as `yarn docker:startlocal`, but it additionally
+opens up a few more ports in the local Docker container so IDEA can debug
+the running Go executables
+
+### `yarn docker:debug`
+
+Restarts the DBHub.io daemons inside the local docker container, but does
+so in a way that makes them ready for debugging.
+
+You *need* configure your Jetbrains IDEA to connect to them, then press the
+"Debug" button in the IDEA, before the daemons will actually start running
+though.
+
+Configuration in the Jetbrains IDEA GUI is super simple.  Here's the
+screenshot from mine:
+
+![2023 02 10_17 24-Jetbrains_idea_remote_go_config](https://user-images.githubusercontent.com/406299/218018487-8f583104-e079-496a-af7f-126663b7c5b0.png)
+
+You only really need to get the host (`localhost`) and port (`2345`) right
+to match what the Docker container is using.
+
+* Port 2345 for the DBHub.io webUI daemon
+* Port 2346 for the DBHub.io API daemon
+* I haven't yet setup the DB4S end point in the docker container though, so there's no port number for it yet
