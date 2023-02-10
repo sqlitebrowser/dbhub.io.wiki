@@ -1,15 +1,139 @@
-These are the steps (copied from [here](https://github.com/sqlitebrowser/dbhub.io/issues/129#issuecomment-655710682)) for getting a local DBHub.io server running for development purposes:
+Development these days uses [Go](https://go.dev), [NVM](https://github.com/nvm-sh/nvm) (to manage your NodeJS install), [Yarn 1.x](https://classic.yarnpkg.com) (a NodeJS package manager), and [Docker](https://www.docker.com).
 
-If you want to connect to the DB4S end point, please make sure to use the [latest nightly build of DB4S](https://nightlies.sqlitebrowser.org/latest/) or compile it from the sources in the master branch.
+On Ubuntu 20.04, these steps should work:
 
-- Install Memcached
-  * It's likely available in your package manager (on Linux), or Homebrew (on macOS)
-  * If it's not available easily, you can compile it yourself.  No special options need to be available, a very basic Memcached install will be fine.
-- Install PostgreSQL, create new user and database, and import initial database schema
-  * Instructions for importing the database schema are [here](https://github.com/sqlitebrowser/dbhub.io/tree/master/database).
-- Download and run [```minio```](https://min.io)
-- Copy the config file in ```docker/config.toml``` to ```~/.dbhub/config.toml``` and change all the paths, Postgres settings, etc.
-- Add that ```user_override``` line to the config
-- Make sure the directory in the ```disk_cache``` line exists
-- Make sure the name ```docker-dev.dbhub.io``` is added to the ```/etc/hosts``` file
-- ```go run .``` in the ```db4s``` and in the ```webui``` directories
+## 1. Clone the DBHub.io source code repository
+
+```
+$ git clone https://github.com/sqlitebrowser/dbhub.io
+$ cd dbhub.io
+```
+
+
+## 2. Install NVM
+
+```
+$ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
+```
+
+
+## 3. Install NodeJS version 14 (not any other version!)
+
+```
+$ nvm install --latest-npm --lts 14
+$ nvm alias default 14
+$ nvm use 14
+```
+
+Confirm version 14 of NodeJS is active:
+
+```
+$ nvm list
+```
+
+
+## 4. Install Go manually
+
+Download the appropriate installation package from the
+[Go download page](https://go.dev/dl), then follow the
+instructions there to install it and verify your installation.
+
+
+## 5. Install Yarn 1.x
+
+```
+$ npm install --global yarn@1.22.19
+```
+
+
+## 6. Install Docker
+
+```
+$ sudo apt install docker.io
+```
+
+
+## 7. Build local DBHub.io Docker image
+
+```
+$ yarn docker:build
+```
+
+This will take a few minutes, and likely download a GB or so of various docker image layers.
+
+
+## 8. Start the DBHub.io Docker container
+
+```
+$ yarn docker:startlocal
+$ yarn docker:recompile
+$ yarn docker:restart
+```
+
+You use `yarn` commands to control things.
+
+For the full list of the DBHub.io yarn commands, look at the package.json file in the repo.
+Specifically look at the "script" section:
+
+https://github.com/sqlitebrowser/dbhub.io/blob/ed2459acec21b1c1030e14955ca3c4d04e1518dd/package.json#L11-L28
+
+The command `yarn docker:startlocal` starts the DBHub.io docker container you just
+created, with DBHub.io web interface listening on https://localhost:9443, and DBHub.io
+API server listening on https://localhost:9444.
+
+You should be able to connect to either of those with a web browser, though you will need
+to tell it to ignore the invalid https certificate they use. :wink:
+
+### Install Cypress
+
+```
+$ yarn cypress:install
+```
+
+This downloads the Cypress (test suite) binary for your system, so the other
+yarn Cypress commands can use it.
+
+
+## The yarn commands
+
+The most useful Yarn commands (from that package.json file) are:
+
+### `yarn docker:recompile`
+
+Compiles your local DBHub.io source code *in the container*.  eg any changes you've
+made in your local directory will be picked up and compiled into the running container
+
+This command *doesn't* restart the running DBHub.io daemons in the container after
+recompiling though, so you'll need to do the restart next.
+
+### `yarn docker:restart`
+
+Restarts the DBHub.io daemons running inside the local Docker container.  Useful if
+you've changed stuff in the templates, or have recompiled the backend code.
+
+### `yarn docker:stop`
+
+Stops the local DBHub.io docker container
+
+### `yarn docker:psql`
+
+Connects psql (the PostgreSQL cli) to the database running inside the container
+
+### `yarn docker:tail`
+
+Shows the console output of the DBHub.io daemons in the container.  Only works
+after they've been restarted at least once though (eg after `yarn docker:restart`)
+
+### `yarn cypress:install`
+
+Downloads and installs the Cypress (test suite) executable
+
+### `yarn cypress:open`
+
+Opens the Cypress GUI.  Only works after you've installed Cypress using
+`yarn cypress:install`.
+
+### `yarn cypress:test`
+
+Run the test suite on the DBHub.io daemons in the local Docker container,
+reporting pass/failure, etc.
