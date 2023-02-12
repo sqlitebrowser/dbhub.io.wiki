@@ -101,15 +101,17 @@ The most useful Yarn commands (from that package.json file) are:
 ### `yarn docker:recompile`
 
 Compiles your local DBHub.io source code *in the container*.  eg any changes you've
-made in your local directory will be picked up and compiled into the running container
+made in your local source code directory will be picked up and compiled into the
+running container
 
-This command *doesn't* restart the running DBHub.io daemons in the container after
-recompiling though, so you'll need to do the restart next.
+This command now *does* restart the running DBHub.io daemons in the container after
+recompiling, so you don't need to manually restart the daemons afterwards.
 
 ### `yarn docker:restart`
 
 Restarts the DBHub.io daemons running inside the local Docker container.  Useful if
-you've changed stuff in the templates, or have recompiled the backend code.
+you've changed stuff in the templates.  If you've changed the backend Go code though,
+you'll need to recompile instead.
 
 ### `yarn docker:stop`
 
