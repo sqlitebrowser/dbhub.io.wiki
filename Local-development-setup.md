@@ -78,11 +78,15 @@ Specifically look at the "script" section:
 https://github.com/sqlitebrowser/dbhub.io/blob/ed2459acec21b1c1030e14955ca3c4d04e1518dd/package.json#L11-L28
 
 The command `yarn docker:startlocal` starts the DBHub.io docker container you just
-created, with DBHub.io web interface listening on https://localhost:9443, and DBHub.io
-API server listening on https://localhost:9444.
+created, with the DBHub.io daemons listening on specific tcp ports:
 
-You should be able to connect to either of those with a web browser, though you will need
-to tell it to ignore the invalid https certificate they use. :wink:
+* DBHub.io web interface daemon listening on https://localhost:9443
+* DBHub.io API daemon listening on https://localhost:9444
+* DB4S end point daemon listening on https://localhost:9445.
+
+You should be able to connect to either of the first two with a web browser,
+though you will need to tell it to ignore the invalid https certificate(s) they
+use. :wink:
 
 ### Install Cypress
 
@@ -180,4 +184,5 @@ to match what the Docker container is using.
 
 * Port 2345 for the DBHub.io webUI daemon
 * Port 2346 for the DBHub.io API daemon
+* Port 2347 for the DB4S end point daemon
 * I haven't yet setup the DB4S end point in the docker container though, so there's no port number for it yet
