@@ -17,15 +17,15 @@ $ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bas
 ```
 
 
-## 3. Install NodeJS version 14 (not any other version!)
+## 3. Install NodeJS version 18 (not any other version!)
 
 ```
-$ nvm install --latest-npm --lts 14
-$ nvm alias default 14
-$ nvm use 14
+$ nvm install --latest-npm --lts 18
+$ nvm alias default 18
+$ nvm use 18
 ```
 
-Confirm version 14 of NodeJS is active:
+Confirm version 18 of NodeJS is active:
 
 ```
 $ nvm list
@@ -67,7 +67,6 @@ This will take a few minutes, and likely download a GB or so of various docker i
 ```
 $ yarn docker:startlocal
 $ yarn docker:recompile
-$ yarn docker:restart
 ```
 
 You use `yarn` commands to control things.
@@ -139,10 +138,12 @@ Downloads and installs the Cypress (test suite) executable
 Opens the Cypress GUI.  Only works after you've installed Cypress using
 `yarn cypress:install`.
 
-### `yarn cypress:test`
+### `yarn cypress:test` and `yarn cypress:testff`
 
 Run the test suite on the DBHub.io daemons in the local Docker container,
-reporting pass/failure, etc.
+reporting pass/failure, etc.  The `test` variant uses the bundled
+Electron browser, whereas the `testff` variant uses a locally installed
+Firefox to test with, if it's installed.
 
 
 # Using JetBrains IDEA as your IDE
