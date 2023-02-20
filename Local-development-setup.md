@@ -186,4 +186,4 @@ to match what the Docker container is using.
 * Port 2345 for the DBHub.io webUI daemon
 * Port 2346 for the DBHub.io API daemon
 * Port 2347 for the DB4S end point daemon
-* I haven't yet setup the DB4S end point in the docker container though, so there's no port number for it yet
+  * Although the DB4S end point has technically been setup on port 2347, no-one's tried debugging it in the docker container yet.  So it may need some additional tweaking to work :wink: 
