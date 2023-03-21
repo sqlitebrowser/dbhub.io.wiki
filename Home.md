@@ -2,7 +2,8 @@ Welcome to the dbhub.io wiki!
 
 ### For users
 
-* [go-dbhub](https://github.com/sqlitebrowser/go-dbhub) - Go library for working with your uploaded databases (**in development**)
+* [go-dbhub](https://github.com/sqlitebrowser/go-dbhub) - A Go library for accessing and using your SQLite libraries on DBHub.io
+* [pydbhub](https://pypi.org/project/pydbhub/) ([GitHub](https://github.com/LeMoussel/pydbhub)) - A Python library for accessing and using your SQLite libraries on DBHub.io
 
 ### For developers
 
