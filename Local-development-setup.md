@@ -145,21 +145,19 @@ reporting pass/failure, etc.  The `test` variant uses the bundled
 Electron browser, whereas the `testff` variant uses a locally installed
 Firefox to test with, if it's installed.
 
+### `yarn mq:bind`, `yarn mq:conn`, `yarn mq:cons`, `yarn mq:ex`, `yarn mq:q`
+
+These display various pieces of information from RabbitMQ server
+running in the container.  So far, only the `yarn mq:q` one has
+been all that useful when developing, as it shows the number of
+messages waiting in each AMQP queue.  (Was useful in tracking
+down a message response bug)
 
 # Using JetBrains IDEA as your IDE
 
 JetBrains IDEA allows for remote debugging of Go executables (when configured).
 
-So, there are two additional `yarn` commands useful here:
-
-### `yarn docker:startdebug`
-
-This does the same thing as `yarn docker:startlocal`, but it additionally
-opens up a few more ports in the local Docker container so IDEA can debug
-the running Go executables.
-
-So, use this instead of `yarn docker:startlocal` when you're using JetBrains
-IDEA.
+There is an additional `yarn` command useful here:
 
 ### `yarn docker:debug`
 
@@ -170,10 +168,14 @@ Use this instead of `yarn docker:restart` when you're using JetBrains IDEA
 and want to do a debugging session.
 
 **Note that when you're using this command, you *cannot* connect to the
-DBHub.io daemons in your docker contain using a web browser until you've
-first start a debugging session in your IDE.**
+DBHub.io daemons in your docker container (eg using a web browser or
+whatever) until you've first started a debugging session in your IDE.**
 
 eg configure Jetbrains IDEA to connect to them, then press the "Debug" button in IDEA
+
+This is because when the DBHub.io daemon start in debug mode in the
+container, they start in a "paused" state.  When your IDE connects to
+them, it starts them running.
 
 Configuration in the Jetbrains IDEA GUI is super simple.  Here's the
 screenshot from mine:
@@ -186,4 +188,6 @@ to match what the Docker container is using.
 * Port 2345 for the DBHub.io webUI daemon
 * Port 2346 for the DBHub.io API daemon
 * Port 2347 for the DB4S end point daemon
-  * Although the DB4S end point has technically been setup on port 2347, no-one's tried debugging it in the docker container yet.  So it may need some additional tweaking to work :wink: 
+  * Although the DB4S end point debugger has technically been setup on port 2347, no-one's tried debugging it in the docker container yet.  So it may need some additional tweaking to work :wink:
+* Port 2348 for the DB4S live daemon (first running instance, called "node1")
+* Port 2349 for the DB4S live daemon (second running instance, called "node2")
