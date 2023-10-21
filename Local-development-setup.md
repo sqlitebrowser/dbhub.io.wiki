@@ -101,6 +101,14 @@ yarn Cypress commands can use it.
 
 The most useful Yarn commands (from that package.json file) are:
 
+### `yarn docker:emptydb`
+
+Terminates the dbhub daemons running inside the container, then drops the dbhub database and recreates a complete empty version of it.  No tables, sequences, indexes, etc.  Useful for emptying the database of all contents prior to loading a pgdump into it.
+
+### `yarn docker:exec`
+
+Starts a cli shell (as the root user), logged into the running container.
+
 ### `yarn docker:recompile`
 
 Compiles your local DBHub.io source code *in the container*.  eg any changes you've
