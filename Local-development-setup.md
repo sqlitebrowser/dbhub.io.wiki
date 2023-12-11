@@ -17,15 +17,15 @@ $ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bas
 ```
 
 
-## 3. Install NodeJS version 18 (not any other version!)
+## 3. Install NodeJS version 20 (not any other version!)
 
 ```
-$ nvm install --latest-npm --lts 18
-$ nvm alias default 18
-$ nvm use 18
+$ nvm install --latest-npm --lts 20
+$ nvm alias default 20
+$ nvm use 20
 ```
 
-Confirm version 18 of NodeJS is active:
+Confirm version 20 of NodeJS is active:
 
 ```
 $ nvm list
