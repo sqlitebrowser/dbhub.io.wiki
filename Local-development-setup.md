@@ -153,13 +153,6 @@ reporting pass/failure, etc.  The `test` variant uses the bundled
 Electron browser, whereas the `testff` variant uses a locally installed
 Firefox to test with, if it's installed.
 
-### `yarn mq:bind`, `yarn mq:conn`, `yarn mq:cons`, `yarn mq:ex`, `yarn mq:q`
-
-These display various pieces of information from RabbitMQ server
-running in the container.  So far, only the `yarn mq:q` one has
-been all that useful when developing, as it shows the number of
-messages waiting in each AMQP queue.  (Was useful in tracking
-down a message response bug)
 
 # Using JetBrains IDEA as your IDE
 
