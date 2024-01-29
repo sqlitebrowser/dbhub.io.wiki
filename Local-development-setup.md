@@ -101,6 +101,10 @@ yarn Cypress commands can use it.
 
 The most useful Yarn commands (from that package.json file) are:
 
+### `yarn docker:clearcache`
+
+Clears the contents of memcached running in the Docker container
+
 ### `yarn docker:emptydb`
 
 Terminates the dbhub daemons running inside the container, then drops the dbhub database and recreates a complete empty version of it.  No tables, sequences, indexes, etc.  Useful for emptying the database of all contents prior to loading a pgdump into it.
