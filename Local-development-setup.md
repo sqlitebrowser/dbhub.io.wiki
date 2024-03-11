@@ -42,7 +42,7 @@ instructions there to install it and verify your installation.
 ## 5. Install Yarn 1.x
 
 ```
-$ npm install --global yarn@1.22.21
+$ npm install --global yarn@1.22.22
 ```
 
 
